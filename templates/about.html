@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}About · PhishGuard{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div class="eyebrow">ABOUT THIS PROJECT</div>
+  <h1>Learn to spot<br><span>phishing clues.</span></h1>
+  <p>PhishGuard is an educational web application that demonstrates basic URL-based warning indicators.</p>
+</section>
+<section class="result-card prose">
+  <h2>What is phishing?</h2>
+  <p>Phishing is a form of online deception in which an attacker attempts to trick people into revealing information or taking an unsafe action, often by impersonating a trusted service.</p>
+  <h2>How this application works</h2>
+  <p>The application parses the submitted URL and checks a set of simple indicators, such as the use of HTTPS, IP-address hosts, URL length, URL-shortener domains and selected words. It then calculates an educational risk score and explains the checks.</p>
+  <h2>Important limitations</h2>
+  <ul>
+    <li>This project does not visit or download content from the submitted website.</li>
+    <li>It does not consult live threat-intelligence databases.</li>
+    <li>A low score does not mean a website is safe, and a high score does not prove it is malicious.</li>
+    <li>Do not use this tool as the only basis for security decisions.</li>
+  </ul>
+</section>
+{% endblock %}

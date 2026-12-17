@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}URL Scanner · PhishGuard{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">CYBER SECURITY · URL ANALYSIS</div>
+  <h1>Check a link before<br><span>you trust it.</span></h1>
+  <p class="hero-copy">Analyze common URL warning signs with a simple, explainable phishing-awareness tool.</p>
+  <form class="scan-form" method="post" action="{{ url_for('index') }}">
+    <label for="url">Website URL</label>
+    <div class="input-row">
+      <input id="url" name="url" type="text" placeholder="https://example.com" maxlength="2048" required>
+      <button type="submit">Analyze URL <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="hint">Enter a URL you want to inspect. Do not enter passwords or personal information.</p>
+  </form>
+</section>
+
+{% if result %}
+  {% if result.error %}
+    <section class="result-card">
+      <div class="result-heading"><span class="status-dot medium"></span><h2>Unable to analyze URL</h2></div>
+      <p>{{ result.error }}</p>
+    </section>
+  {% else %}
+    <section class="result-card">
+      <div class="result-heading">
+        <span class="status-dot {{ result.level }}"></span>
+        <div><div class="eyebrow">ANALYSIS RESULT</div><h2>{{ result.verdict }}</h2></div>
+        <div class="score"><strong>{{ result.risk_score }}</strong><span>/ 100</span></div>
+      </div>
+      <p class="scanned-url">{{ result.url }}</p>
+      <div class="score-track"><span class="{{ result.level }}" style="width: {{ result.risk_score }}%"></span></div>
+      <p class="disclaimer">This score is based only on the indicators listed below. It is not a definitive classification.</p>
+      <h3>Checks performed</h3>
+      <ul class="check-list">
+        {% for check in result.checks %}
+          <li>
+            <span class="check-icon {{ 'flagged' if check.flagged else 'passed' }}">{{ '!' if check.flagged else '✓' }}</span>
+            <div><strong>{{ check.label }}</strong><p>{{ check.detail }}</p></div>
+            {% if check.points %}<span class="points">+{{ check.points }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endif %}
+
+<section class="info-grid">
+  <article class="info-card"><div class="card-icon">⌕</div><h3>Inspect the URL</h3><p>Looks for patterns such as IP-based hosts, URL shorteners and unusual address structure.</p></article>
+  <article class="info-card"><div class="card-icon">⚑</div><h3>Understand the result</h3><p>Each indicator is explained so users can learn why a link may deserve extra attention.</p></article>
+  <article class="info-card"><div class="card-icon">✓</div><h3>Stay cautious</h3><p>Always verify a website through its official address and never share sensitive details on uncertain pages.</p></article>
+</section>
+{% endblock %}
